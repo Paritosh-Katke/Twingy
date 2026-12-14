@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Homepage</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img
+        src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png"
+        alt="Google Logo">
+
+        <form action="https://www.google.com/search" method="GET" id="searchForm">
+
+            <div class="search-wrapper">
+
+                <div class="search-bar">
+
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                    <input
+                    type="text"
+                    name="q"
+                    id="searchInput"
+                    placeholder="Search"
+                    autocomplete="off"
+                    required>
+
+                    <button type="button" id="clearButton" aria-label="Clear search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <button type="button" id="micButton" aria-label="Voice search">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+
+                </div>
+
+                <div class="suggestions" id="suggestions"></div>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit">Google Search</button>
+
+                <button type="button" id="luckyButton">
+                    I'm Feeling Lucky
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <script src="interactive.js"></script>
+
+</body>
+</html>
