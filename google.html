@@ -4,6 +4,8 @@
 <head>
     <title>Google Homepage</title>
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet"
@@ -61,6 +63,67 @@
         </form>
 
     </div>
+
+
+    <!-- Wallpaper Button -->
+
+    <button id="wallpaperButton" aria-label="Change wallpaper">
+        <i class="fa-solid fa-image"></i>
+    </button>
+
+
+    <!-- Wallpaper Gallery -->
+
+    <div id="wallpaperPanel" class="wallpaper-panel">
+
+        <div class="wallpaper-header">
+
+            <h2>Choose your wallpaper</h2>
+
+            <button id="closeWallpaper" aria-label="Close wallpaper gallery">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="wallpaper-search">
+
+            <input
+            type="text"
+            id="wallpaperSearch"
+            placeholder="Search nature, mountains, forests...">
+
+            <button id="wallpaperSearchButton" aria-label="Search wallpapers">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </div>
+
+        <div class="wallpaper-categories">
+
+            <button class="category-button" data-query="nature">Nature</button>
+            <button class="category-button" data-query="mountains">Mountains</button>
+            <button class="category-button" data-query="forest">Forest</button>
+            <button class="category-button" data-query="beach">Beach</button>
+            <button class="category-button" data-query="space">Space</button>
+
+        </div>
+
+        <div id="wallpaperGallery" class="wallpaper-gallery">
+
+            <p>Search for a wallpaper to get started.</p>
+
+        </div>
+
+        <div id="wallpaperAttribution" class="wallpaper-attribution"></div>
+
+        <button id="resetWallpaper">
+            <i class="fa-solid fa-rotate-left"></i>
+            Restore default background
+        </button>
+
+    </div>
+
 
     <script src="interactive.js"></script>
 
