@@ -6,58 +6,101 @@ const suggestionsBox = document.getElementById("suggestions");
 const searchForm = document.getElementById("searchForm");
 const luckyButton = document.getElementById("luckyButton");
 
-// Sample search suggestions
-const searchSuggestions = [
-    "HTML tutorials",
-    "CSS Flexbox",
-    "JavaScript for beginners",
-    "React JS",
-    "Python programming",
-    "Full stack development",
-    "Artificial Intelligence",
-    "Machine Learning",
-    "Web development roadmap",
-    "Google homepage clone"
-];
 
-// 1. Show suggestions while typing
+// 1. Dynamic API search suggestions
+
+let debounceTimer;
 
 searchInput.addEventListener("input", function () {
 
-    const query = searchInput.value.toLowerCase().trim();
+    const query = searchInput.value.trim();
 
     suggestionsBox.innerHTML = "";
 
     // Show or hide clear button
     clearButton.style.display = query ? "block" : "none";
 
-    if (query === "") {
+    if (query.length < 2) {
         suggestionsBox.style.display = "none";
         return;
     }
 
-    const filteredSuggestions = searchSuggestions.filter(function (item) {
-        return item.toLowerCase().includes(query);
-    });
+    // Wait until the user pauses typing
+    clearTimeout(debounceTimer);
 
-    if (filteredSuggestions.length === 0) {
+    debounceTimer = setTimeout(function () {
+        getSuggestions(query);
+    }, 300);
+
+});
+
+
+// Fetch suggestions from Wikipedia API
+
+async function getSuggestions(query) {
+
+    const apiURL =
+        `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(query)}&limit=6&namespace=0&format=json&origin=*`;
+
+    try {
+
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        const suggestions = data[1];
+
+        // Avoid displaying results for an outdated query
+        if (searchInput.value.trim() !== query) {
+            return;
+        }
+
+        displaySuggestions(suggestions);
+
+    } catch (error) {
+
+        console.error("Error fetching suggestions:", error);
+
+        suggestionsBox.style.display = "none";
+
+    }
+
+}
+
+
+// Display suggestions in the dropdown
+
+function displaySuggestions(suggestions) {
+
+    suggestionsBox.innerHTML = "";
+
+    if (suggestions.length === 0) {
         suggestionsBox.style.display = "none";
         return;
     }
 
-    filteredSuggestions.forEach(function (item) {
+    suggestions.forEach(function (item) {
 
         const suggestion = document.createElement("div");
 
         const icon = document.createElement("i");
-icon.className = "fa-solid fa-magnifying-glass";
+        icon.className = "fa-solid fa-magnifying-glass";
 
-suggestion.appendChild(icon);
-suggestion.append(" " + item);
+        suggestion.appendChild(icon);
+        suggestion.append(" " + item);
 
         suggestion.addEventListener("click", function () {
+
             searchInput.value = item;
+
+            suggestionsBox.style.display = "none";
+
             searchForm.requestSubmit();
+
         });
 
         suggestionsBox.appendChild(suggestion);
@@ -66,7 +109,7 @@ suggestion.append(" " + item);
 
     suggestionsBox.style.display = "block";
 
-});
+}
 
 
 // 2. Clear search button
@@ -74,6 +117,8 @@ suggestion.append(" " + item);
 clearButton.addEventListener("click", function () {
 
     searchInput.value = "";
+
+    clearTimeout(debounceTimer);
 
     suggestionsBox.style.display = "none";
 
@@ -120,6 +165,12 @@ if (SpeechRecognition) {
 
         searchInput.value = transcript;
 
+        clearTimeout(debounceTimer);
+
+        suggestionsBox.style.display = "none";
+
+        clearButton.style.display = "block";
+
         searchForm.requestSubmit();
 
     };
@@ -133,7 +184,9 @@ if (SpeechRecognition) {
 } else {
 
     micButton.addEventListener("click", function () {
+
         alert("Voice search is not supported in this browser.");
+
     });
 
 }
