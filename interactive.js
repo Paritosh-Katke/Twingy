@@ -837,15 +837,18 @@ const defaultShortcuts = [
 const shortcutsContainer = document.getElementById("shortcutsContainer");
 
 // Function to display shortcuts
+
 function displayShortcuts(shortcuts) {
 
-    // Clear existing shortcuts
     shortcutsContainer.innerHTML = "";
 
-    // Loop through every shortcut
-    shortcuts.forEach(function(shortcut) {
+    shortcuts.forEach(function(shortcut, index) {
 
-        // Create a shortcut card
+        // Main shortcut wrapper
+        const shortcutItem = document.createElement("div");
+        shortcutItem.classList.add("shortcut-item");
+
+        // Website link
         const shortcutCard = document.createElement("a");
 
         shortcutCard.classList.add("shortcut-card");
@@ -853,27 +856,165 @@ function displayShortcuts(shortcuts) {
         shortcutCard.target = "_blank";
         shortcutCard.rel = "noopener noreferrer";
 
-        // Create website icon
+        // Website icon
         const shortcutIcon = document.createElement("img");
 
         shortcutIcon.src = shortcut.icon;
         shortcutIcon.alt = shortcut.name;
 
-        // Create website name
+        // Website name
         const shortcutName = document.createElement("span");
 
         shortcutName.textContent = shortcut.name;
 
-        // Add icon and name to card
         shortcutCard.appendChild(shortcutIcon);
         shortcutCard.appendChild(shortcutName);
 
-        // Add card to container
-        shortcutsContainer.appendChild(shortcutCard);
+        // Action buttons container
+        const actions = document.createElement("div");
+        actions.classList.add("shortcut-actions");
+
+        // Edit button
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "✏️";
+        editBtn.title = "Edit shortcut";
+
+        editBtn.addEventListener("click", function() {
+
+            const newName = prompt("Enter new website name:", shortcut.name);
+
+            if (!newName || !newName.trim()) return;
+
+            let newURL = prompt("Enter new website URL:", shortcut.url);
+
+            if (!newURL || !newURL.trim()) return;
+
+            newURL = newURL.trim();
+
+            if (!/^https?:\/\//i.test(newURL)) {
+                newURL = "https://" + newURL;
+            }
+
+            try {
+                const parsedURL = new URL(newURL);
+
+                if (!["http:", "https:"].includes(parsedURL.protocol)) {
+                    throw new Error("Invalid URL");
+                }
+
+                shortcuts[index].name = newName.trim();
+                shortcuts[index].url = parsedURL.href;
+                shortcuts[index].icon =
+                    "https://www.google.com/s2/favicons?domain=" +
+                    encodeURIComponent(parsedURL.hostname) + "&sz=128";
+
+                saveShortcuts();
+                displayShortcuts(shortcuts);
+
+            } catch (error) {
+                alert("Please enter a valid website URL!");
+            }
+
+        });
+
+        // Delete button
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "🗑️";
+        deleteBtn.title = "Delete shortcut";
+
+        deleteBtn.addEventListener("click", function() {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete " + shortcut.name + "?"
+            );
+
+            if (confirmDelete) {
+                shortcuts.splice(index, 1);
+
+                saveShortcuts();
+                displayShortcuts(shortcuts);
+            }
+
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+
+        shortcutItem.appendChild(shortcutCard);
+        shortcutItem.appendChild(actions);
+
+        shortcutsContainer.appendChild(shortcutItem);
 
     });
 }
 
-// Display default shortcuts
-displayShortcuts(defaultShortcuts);
+
+// Store shortcuts in a separate editable array
+// Load saved shortcuts or use defaults
+let shortcuts = JSON.parse(
+    localStorage.getItem("quickAccessShortcuts")
+) || [...defaultShortcuts];
+// Save shortcuts in browser storage
+function saveShortcuts() {
+    localStorage.setItem("quickAccessShortcuts", JSON.stringify(shortcuts));
+}
+// Display shortcuts
+displayShortcuts(shortcuts);
+
+
+// Add a new shortcut
+const addShortcutBtn = document.getElementById("addShortcutBtn");
+
+addShortcutBtn.addEventListener("click", function() {
+
+    // Ask for website name
+    const name = prompt("Enter website name:");
+
+    if (!name || !name.trim()) {
+        return;
+    }
+
+    // Ask for website URL
+    let url = prompt("Enter website URL:");
+
+    if (!url || !url.trim()) {
+        return;
+    }
+
+    // Add https if the user didn't provide a protocol
+    url = url.trim();
+
+    if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+    }
+
+    // Validate URL
+    try {
+        const parsedURL = new URL(url);
+
+        if (!["http:", "https:"].includes(parsedURL.protocol)) {
+            throw new Error("Invalid protocol");
+        }
+
+        // Create shortcut object
+        const newShortcut = {
+            name: name.trim(),
+            url: parsedURL.href,
+            icon: "https://www.google.com/s2/favicons?domain=" +
+                  encodeURIComponent(parsedURL.hostname) + "&sz=128"
+        };
+shortcuts.push(newShortcut);
+
+// Save shortcuts
+saveShortcuts();
+
+// Refresh shortcuts
+displayShortcuts(shortcuts);
+
+    } catch (error) {
+        alert("Please enter a valid website URL!");
+    }
+
+});
+
 
