@@ -602,7 +602,7 @@ function updateClock() {
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
-        hour12: true
+        hour12: false 
     });
 
     liveDate.textContent = now.toLocaleDateString("en-IN", {
@@ -879,63 +879,44 @@ function displayShortcuts(shortcuts) {
         editBtn.textContent = "✏️";
         editBtn.title = "Edit shortcut";
 
-        editBtn.addEventListener("click", function() {
+        editBtn.addEventListener("click", function(event) {
 
-            const newName = prompt("Enter new website name:", shortcut.name);
+    event.preventDefault();
 
-            if (!newName || !newName.trim()) return;
+    // Store which shortcut is being edited
+    editingShortcutIndex = index;
 
-            let newURL = prompt("Enter new website URL:", shortcut.url);
+    // Change modal title
+    modalTitle.textContent = "Edit Shortcut";
 
-            if (!newURL || !newURL.trim()) return;
+    // Fill inputs with existing shortcut details
+    shortcutNameInput.value = shortcut.name;
+    shortcutURLInput.value = shortcut.url;
 
-            newURL = newURL.trim();
+    // Open the modal
+    openShortcutModal();
 
-            if (!/^https?:\/\//i.test(newURL)) {
-                newURL = "https://" + newURL;
-            }
-
-            try {
-                const parsedURL = new URL(newURL);
-
-                if (!["http:", "https:"].includes(parsedURL.protocol)) {
-                    throw new Error("Invalid URL");
-                }
-
-                shortcuts[index].name = newName.trim();
-                shortcuts[index].url = parsedURL.href;
-                shortcuts[index].icon =
-                    "https://www.google.com/s2/favicons?domain=" +
-                    encodeURIComponent(parsedURL.hostname) + "&sz=128";
-
-                saveShortcuts();
-                displayShortcuts(shortcuts);
-
-            } catch (error) {
-                alert("Please enter a valid website URL!");
-            }
-
-        });
+});
 
         // Delete button
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "🗑️";
         deleteBtn.title = "Delete shortcut";
 
-        deleteBtn.addEventListener("click", function() {
+        deleteBtn.addEventListener("click", function(event) {
 
-            const confirmDelete = confirm(
-                "Are you sure you want to delete " + shortcut.name + "?"
-            );
+    event.preventDefault();
 
-            if (confirmDelete) {
-                shortcuts.splice(index, 1);
+    // Remember which shortcut is selected
+    deletingShortcutIndex = index;
 
-                saveShortcuts();
-                displayShortcuts(shortcuts);
-            }
+    // Display its name in the confirmation modal
+    deleteShortcutName.textContent = shortcut.name;
 
-        });
+    // Open the delete modal
+    deleteModal.classList.add("active");
+
+});
 
         actions.appendChild(editBtn);
         actions.appendChild(deleteBtn);
@@ -961,59 +942,163 @@ function saveShortcuts() {
 // Display shortcuts
 displayShortcuts(shortcuts);
 
+// Modal elements
+const shortcutModal = document.getElementById("shortcutModal");
+const modalTitle = document.getElementById("modalTitle");
 
-// Add a new shortcut
-const addShortcutBtn = document.getElementById("addShortcutBtn");
+const shortcutForm = document.getElementById("shortcutForm");
+const shortcutNameInput = document.getElementById("shortcutNameInput");
+const shortcutURLInput = document.getElementById("shortcutURLInput");
 
-addShortcutBtn.addEventListener("click", function() {
+const closeModalBtn = document.getElementById("closeModalBtn");
+const cancelModalBtn = document.getElementById("cancelModalBtn");
 
-    // Ask for website name
-    const name = prompt("Enter website name:");
+// Track which shortcut is being edited
+let editingShortcutIndex = null;
 
-    if (!name || !name.trim()) {
+// Delete modal elements
+const deleteModal = document.getElementById("deleteModal");
+const deleteShortcutName = document.getElementById("deleteShortcutName");
+
+const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+
+// Store which shortcut is being deleted
+let deletingShortcutIndex = null;
+
+
+// Close delete modal
+function closeDeleteModal() {
+    deleteModal.classList.remove("active");
+    deletingShortcutIndex = null;
+}
+
+// Cancel deletion
+cancelDeleteBtn.addEventListener("click", function() {
+    closeDeleteModal();
+});
+
+// Confirm deletion
+confirmDeleteBtn.addEventListener("click", function() {
+
+    if (deletingShortcutIndex === null) return;
+
+    // Remove selected shortcut
+    shortcuts.splice(deletingShortcutIndex, 1);
+
+    // Save updated shortcuts
+    saveShortcuts();
+
+    // Refresh Quick Access
+    displayShortcuts(shortcuts);
+
+    // Close modal
+    closeDeleteModal();
+
+});
+
+// Open modal
+function openShortcutModal() {
+    shortcutModal.classList.add("active");
+}
+
+// Close modal
+function closeShortcutModal() {
+    shortcutModal.classList.remove("active");
+    shortcutForm.reset();
+
+    // Reset editing mode
+    editingShortcutIndex = null;
+}
+
+// Close using buttons
+closeModalBtn.addEventListener("click", closeShortcutModal);
+cancelModalBtn.addEventListener("click", closeShortcutModal);
+
+// Close when clicking outside the modal
+shortcutModal.addEventListener("click", function(event) {
+    if (event.target === shortcutModal) {
+        closeShortcutModal();
+    }
+});
+
+// Handle shortcut form submission
+shortcutForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Get input values
+    const name = shortcutNameInput.value.trim();
+    let url = shortcutURLInput.value.trim();
+
+    if (!name || !url) {
+        alert("Please fill in both fields!");
         return;
     }
 
-    // Ask for website URL
-    let url = prompt("Enter website URL:");
-
-    if (!url || !url.trim()) {
-        return;
-    }
-
-    // Add https if the user didn't provide a protocol
-    url = url.trim();
-
+    // Add https if protocol is missing
     if (!/^https?:\/\//i.test(url)) {
         url = "https://" + url;
     }
 
-    // Validate URL
     try {
+
         const parsedURL = new URL(url);
 
-        if (!["http:", "https:"].includes(parsedURL.protocol)) {
-            throw new Error("Invalid protocol");
+        if (!["http:", "https:"].includes(parsedURL.protocol) ||
+            !parsedURL.hostname.includes(".")) {
+            throw new Error("Invalid URL");
         }
 
-        // Create shortcut object
+        // Create new shortcut
         const newShortcut = {
-            name: name.trim(),
+            name: name,
             url: parsedURL.href,
             icon: "https://www.google.com/s2/favicons?domain=" +
-                  encodeURIComponent(parsedURL.hostname) + "&sz=128"
+                encodeURIComponent(parsedURL.hostname) + "&sz=128"
         };
-shortcuts.push(newShortcut);
 
-// Save shortcuts
-saveShortcuts();
+       // Add or update shortcut
+if (editingShortcutIndex !== null) {
 
-// Refresh shortcuts
-displayShortcuts(shortcuts);
+    // Update existing shortcut
+    shortcuts[editingShortcutIndex] = newShortcut;
+
+} else {
+
+    // Add a new shortcut
+    shortcuts.push(newShortcut);
+
+}
+
+        // Save and refresh
+        saveShortcuts();
+        displayShortcuts(shortcuts);
+
+        // Close modal
+        closeShortcutModal();
 
     } catch (error) {
         alert("Please enter a valid website URL!");
     }
+
+});
+
+
+
+addShortcutBtn.addEventListener("click", function() {
+
+    // Make sure we are in Add mode
+    editingShortcutIndex = null;
+
+    // Set modal title
+    modalTitle.textContent = "Add Shortcut";
+
+    // Clear previous input values
+    shortcutForm.reset();
+
+    // Open modal
+    openShortcutModal();
 
 });
 

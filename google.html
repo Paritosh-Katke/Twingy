@@ -138,6 +138,90 @@
 </section>
 
 
+<!-- SHORTCUT MODAL -->
+<div class="shortcut-modal-overlay" id="shortcutModal">
+
+    <div class="shortcut-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add Shortcut</h2>
+                <p>Add your favourite website to Quick Access.</p>
+            </div>
+
+            <button id="closeModalBtn" class="close-modal-btn">
+                &times;
+            </button>
+        </div>
+
+        <form id="shortcutForm">
+
+            <label for="shortcutNameInput">Website Name</label>
+            <input
+                type="text"
+                id="shortcutNameInput"
+                placeholder="e.g. Spotify"
+                required
+            >
+
+            <label for="shortcutURLInput">Website URL</label>
+            <input
+                type="text"
+                id="shortcutURLInput"
+                placeholder="e.g. https://spotify.com"
+                required
+            >
+
+            <div class="modal-buttons">
+                <button type="button" id="cancelModalBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveShortcutBtn">
+                    Save Shortcut
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="delete-modal-overlay" id="deleteModal">
+
+    <div class="delete-modal">
+
+        <div class="delete-modal-icon">
+            🗑️
+        </div>
+
+        <h2>Delete Shortcut?</h2>
+
+        <p>
+            Are you sure you want to delete
+            <strong id="deleteShortcutName">this shortcut</strong>?
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-modal-buttons">
+
+            <button type="button" id="cancelDeleteBtn">
+                Cancel
+            </button>
+
+            <button type="button" id="confirmDeleteBtn">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
 
 
 

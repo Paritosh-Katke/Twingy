@@ -1069,3 +1069,306 @@ textarea {
         transform: none;
     }
 }
+
+
+/* =====================================
+   ADD / EDIT SHORTCUT MODAL
+===================================== */
+
+.shortcut-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(35, 38, 65, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.shortcut-modal-overlay.active {
+    display: flex;
+}
+
+/* Modal box */
+
+.shortcut-modal {
+    width: 100%;
+    max-width: 440px;
+
+    padding: 30px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f5f4ff
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+
+    box-shadow: 0 25px 70px rgba(30, 35, 80, 0.2);
+
+    animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal heading */
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+.modal-header h2 {
+    font-size: 23px;
+    color: #30345b;
+    margin-bottom: 7px;
+}
+
+.modal-header p {
+    font-size: 13px;
+    color: #777b91;
+}
+
+/* Close button */
+
+.close-modal-btn {
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ecebfa;
+    color: #555878;
+
+    font-size: 23px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.close-modal-btn:hover {
+    background: #dedcff;
+    transform: rotate(90deg);
+}
+
+/* Form */
+
+#shortcutForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#shortcutForm label {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444765;
+}
+
+#shortcutForm input {
+    width: 100%;
+    padding: 13px 15px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid #e0e1f0;
+    border-radius: 12px;
+
+    outline: none;
+    background: white;
+
+    font-size: 14px;
+    color: #30345b;
+
+    transition: 0.2s ease;
+}
+
+#shortcutForm input:focus {
+    border-color: #8995ed;
+    box-shadow: 0 0 0 4px rgba(137, 149, 237, 0.13);
+}
+
+/* Modal buttons */
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.modal-buttons button {
+    padding: 11px 19px;
+    border: none;
+    border-radius: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#cancelModalBtn {
+    background: #ececf5;
+    color: #555878;
+}
+
+#cancelModalBtn:hover {
+    background: #dedfee;
+}
+
+#saveShortcutBtn {
+    background: linear-gradient(135deg, #6579e8, #9671e8);
+    color: white;
+    box-shadow: 0 5px 14px rgba(101, 121, 232, 0.2);
+}
+
+#saveShortcutBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(101, 121, 232, 0.3);
+}
+
+/* Mobile styling */
+
+@media (max-width: 500px) {
+    .shortcut-modal {
+        padding: 23px 19px;
+        border-radius: 22px;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+}
+
+
+/* DELETE CONFIRMATION MODAL */
+
+.delete-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 40, 0.45);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.delete-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.delete-modal {
+    width: 90%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #ffffff, #fff5f5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s ease;
+}
+
+.delete-modal-overlay.active .delete-modal {
+    transform: translateY(0) scale(1);
+}
+
+.delete-modal-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffe4e6;
+    border-radius: 20px;
+    font-size: 30px;
+}
+
+.delete-modal h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 23px;
+    color: #29243f;
+    margin-bottom: 12px;
+}
+
+.delete-modal p {
+    color: #77738a;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.delete-modal p strong {
+    color: #29243f;
+}
+
+.delete-modal-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.delete-modal-buttons button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#cancelDeleteBtn {
+    background: #f0eff7;
+    color: #55516b;
+}
+
+#cancelDeleteBtn:hover {
+    background: #e5e3ef;
+}
+
+#confirmDeleteBtn {
+    background: linear-gradient(135deg, #ff647c, #e83e62);
+    color: white;
+    box-shadow: 0 5px 14px rgba(232, 62, 98, 0.2);
+}
+
+#confirmDeleteBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(232, 62, 98, 0.3);
+}
+
+@media (max-width: 480px) {
+    .delete-modal {
+        padding: 28px 22px;
+    }
+}
