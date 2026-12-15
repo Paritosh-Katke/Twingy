@@ -1372,3 +1372,65 @@ textarea {
         padding: 28px 22px;
     }
 }
+
+
+/* TOAST NOTIFICATIONS */
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+
+    min-width: 280px;
+    max-width: 90%;
+
+    padding: 16px 22px;
+    border-radius: 14px;
+
+    background: rgba(35, 35, 55, 0.92);
+    backdrop-filter: blur(12px);
+
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+
+    transition: all 0.35s ease;
+    z-index: 20000;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* SUCCESS */
+.toast.success {
+    border-left: 5px solid #22c55e;
+}
+
+/* ERROR */
+.toast.error {
+    border-left: 5px solid #ef4444;
+}
+
+/* INFO */
+.toast.info {
+    border-left: 5px solid #60a5fa;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .toast {
+        right: 5%;
+        bottom: 20px;
+        min-width: 0;
+        width: 90%;
+    }
+}

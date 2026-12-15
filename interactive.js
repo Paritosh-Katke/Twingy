@@ -939,6 +939,48 @@ let shortcuts = JSON.parse(
 function saveShortcuts() {
     localStorage.setItem("quickAccessShortcuts", JSON.stringify(shortcuts));
 }
+
+// =====================================
+// WEBSITE URL VALIDATION
+// =====================================
+
+function validateWebsiteURL(input) {
+
+    let url = input.trim();
+
+    if (!url) {
+        throw new Error("Please enter a website URL.");
+    }
+
+    // Add HTTPS if protocol is missing
+    if (!/^https?:\/\//i.test(url)) {
+        url = "https://" + url;
+    }
+
+    let parsedURL;
+
+    try {
+        parsedURL = new URL(url);
+    } catch {
+        throw new Error("Please enter a valid website URL.");
+    }
+
+    // Only allow HTTP and HTTPS
+    if (!["http:", "https:"].includes(parsedURL.protocol)) {
+        throw new Error("Only HTTP and HTTPS websites are allowed.");
+    }
+
+    // Validate domain format
+    const domainRegex =
+        /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+
+    if (!domainRegex.test(parsedURL.hostname)) {
+        throw new Error("Please enter a valid website domain.");
+    }
+
+    return parsedURL.href;
+}
+
 // Display shortcuts
 displayShortcuts(shortcuts);
 
@@ -992,6 +1034,9 @@ confirmDeleteBtn.addEventListener("click", function() {
     // Refresh Quick Access
     displayShortcuts(shortcuts);
 
+    // Show success notification
+    showToast("Shortcut deleted successfully!", "success");
+
     // Close modal
     closeDeleteModal();
 
@@ -1023,6 +1068,7 @@ shortcutModal.addEventListener("click", function(event) {
 });
 
 // Handle shortcut form submission
+
 shortcutForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -1031,58 +1077,53 @@ shortcutForm.addEventListener("submit", function(event) {
     const name = shortcutNameInput.value.trim();
     let url = shortcutURLInput.value.trim();
 
+    // Check empty fields
     if (!name || !url) {
-        alert("Please fill in both fields!");
+        showToast("Please fill in both fields!", "error");
         return;
     }
 
-    // Add https if protocol is missing
-    if (!/^https?:\/\//i.test(url)) {
-        url = "https://" + url;
-    }
-
+    // Validate URL
     try {
-
-        const parsedURL = new URL(url);
-
-        if (!["http:", "https:"].includes(parsedURL.protocol) ||
-            !parsedURL.hostname.includes(".")) {
-            throw new Error("Invalid URL");
-        }
-
-        // Create new shortcut
-        const newShortcut = {
-            name: name,
-            url: parsedURL.href,
-            icon: "https://www.google.com/s2/favicons?domain=" +
-                encodeURIComponent(parsedURL.hostname) + "&sz=128"
-        };
-
-       // Add or update shortcut
-if (editingShortcutIndex !== null) {
-
-    // Update existing shortcut
-    shortcuts[editingShortcutIndex] = newShortcut;
-
-} else {
-
-    // Add a new shortcut
-    shortcuts.push(newShortcut);
-
-}
-
-        // Save and refresh
-        saveShortcuts();
-        displayShortcuts(shortcuts);
-
-        // Close modal
-        closeShortcutModal();
-
+        url = validateWebsiteURL(url);
     } catch (error) {
-        alert("Please enter a valid website URL!");
+        showToast(error.message, "error");
+        return;
     }
+
+    // Create shortcut
+    const parsedURL = new URL(url);
+
+    const newShortcut = {
+        name: name,
+        url: parsedURL.href,
+        icon: "https://www.google.com/s2/favicons?domain=" +
+            encodeURIComponent(parsedURL.hostname) + "&sz=128"
+    };
+
+    // Add or update shortcut
+    if (editingShortcutIndex !== null) {
+        shortcuts[editingShortcutIndex] = newShortcut;
+    } else {
+        shortcuts.push(newShortcut);
+    }
+
+    // Save and refresh
+    saveShortcuts();
+    displayShortcuts(shortcuts);
+
+    // Show success notification
+    if (editingShortcutIndex !== null) {
+        showToast("Shortcut updated successfully!", "info");
+    } else {
+        showToast("Shortcut added successfully!", "success");
+    }
+
+    // Close modal
+    closeShortcutModal();
 
 });
+
 
 
 
@@ -1103,3 +1144,33 @@ addShortcutBtn.addEventListener("click", function() {
 });
 
 
+
+// =====================================
+// TOAST NOTIFICATION SYSTEM
+// =====================================
+
+const toast = document.getElementById("toast");
+const toastMessage = document.getElementById("toastMessage");
+
+let toastTimeout;
+
+function showToast(message, type = "success") {
+
+    // Clear previous notification timer
+    clearTimeout(toastTimeout);
+
+    // Set notification message
+    toastMessage.textContent = message;
+
+    // Set notification type
+    toast.className = "toast " + type;
+
+    // Show notification
+    toast.classList.add("show");
+
+    // Automatically hide after 3 seconds
+    toastTimeout = setTimeout(function() {
+        toast.classList.remove("show");
+    }, 3000);
+
+}
