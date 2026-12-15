@@ -223,7 +223,7 @@ luckyButton.addEventListener("click", function () {
 
 
 // ==========================================
-// 7. OPENVERSE WALLPAPER ELEMENTS
+// 7. WALLHAVEN WALLPAPER ELEMENTS
 // ==========================================
 
 const wallpaperButton = document.getElementById("wallpaperButton");
@@ -262,7 +262,7 @@ closeWallpaper.addEventListener("click", function () {
 
 
 // ==========================================
-// 9. SEARCH WALLPAPERS USING OPENVERSE API
+// 9. SEARCH WALLPAPERS USING WALLHAVEN API
 // ==========================================
 
 async function searchWallpapers(query) {
@@ -279,8 +279,8 @@ async function searchWallpapers(query) {
 
     wallpaperAttribution.textContent = "";
 
-    const apiURL =
-        `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=12&aspect_ratio=wide&filter_dead=true`;
+const apiURL =
+    `http://127.0.0.1:3000/api/wallpapers?q=${encodeURIComponent(query)}`;
 
     try {
 
@@ -288,11 +288,7 @@ async function searchWallpapers(query) {
 
         if (!response.ok) {
 
-            if (response.status === 429) {
-                throw new Error("API limit reached. Please try again later.");
-            }
-
-            throw new Error("Unable to fetch wallpapers.");
+            throw new Error("Unable to fetch wallpapers. Please try again.");
 
         }
 
@@ -304,7 +300,12 @@ async function searchWallpapers(query) {
             return;
         }
 
-        wallpaperResults = data.results || [];
+        wallpaperResults = data.data || [];
+
+        if (wallpaperResults.length === 0) {
+            wallpaperGallery.textContent = "No wallpapers found. Try another search.";
+            return;
+        }
 
         displayWallpapers(wallpaperResults);
 
@@ -346,13 +347,16 @@ function displayWallpapers(results) {
 
         const image = document.createElement("img");
 
-        image.src = wallpaper.thumbnail || wallpaper.url;
-        image.alt = wallpaper.title || "Wallpaper";
+        // Wallhaven provides thumbnail and original image URLs
+        image.src = wallpaper.thumbs?.large || wallpaper.path;
+        image.alt = wallpaper.category || "Wallpaper";
         image.loading = "lazy";
 
         const title = document.createElement("p");
 
-        title.textContent = wallpaper.title || "Untitled image";
+        title.textContent =
+            wallpaper.category + " | " +
+            wallpaper.resolution;
 
         const applyButton = document.createElement("button");
 
@@ -360,7 +364,20 @@ function displayWallpapers(results) {
 
         applyButton.addEventListener("click", function () {
 
-            applyWallpaper(wallpaper);
+            // Convert Wallhaven data into our existing format
+            const selectedWallpaper = {
+                url: wallpaper.path,
+                title: wallpaper.category + " Wallpaper",
+                creator: wallpaper.uploader?.username || "Wallhaven contributor",
+                creatorUrl: wallpaper.uploader?.username
+                    ? "https://wallhaven.cc/user/" + encodeURIComponent(wallpaper.uploader.username)
+                    : "",
+                license: "",
+                licenseUrl: "",
+                foreign_landing_url: wallpaper.url
+            };
+
+            applyWallpaper(selectedWallpaper);
 
         });
 
@@ -373,6 +390,7 @@ function displayWallpapers(results) {
     });
 
 }
+
 
 
 // ==========================================
