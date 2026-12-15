@@ -14,6 +14,55 @@
 
 <body>
 
+<!-- PERSONALIZED GREETING -->
+
+<section class="greeting-widget">
+
+    <h1 id="greetingTitle">
+        Good morning, Pari!
+    </h1>
+
+    <p id="greetingMessage">
+        Make today count. Your future is built by what you do today.
+    </p>
+
+</section>
+
+
+<!-- Date, Time and Weather Widgets -->
+<div class="top-widgets">
+
+    <!-- Date and Time -->
+    <section class="date-time-widget">
+        <h2 id="liveTime">--:--:--</h2>
+        <p id="liveDate">Loading date...</p>
+    </section>
+
+    <!-- Weather -->
+    <section class="weather-widget">
+        <h3>🌤️ Weather</h3>
+
+        <form id="weatherForm">
+            <input
+                type="text"
+                id="weatherCity"
+                placeholder="Enter city name..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        <div id="weatherResult">
+            Search a city to see its weather.
+        </div>
+
+        <p id="weatherStatus" aria-live="polite"></p>
+    </section>
+
+</div>
+
+
     <div class="container">
 
         <img

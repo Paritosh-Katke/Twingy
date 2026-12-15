@@ -519,3 +519,186 @@ body {
     }
 
 }
+
+
+/* ============================= */
+/* DATE, TIME AND WEATHER WIDGETS */
+/* ============================= */
+
+.top-widgets {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    z-index: 10;
+}
+
+/* Date and Time */
+
+.date-time-widget {
+    text-align: right;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+.date-time-widget h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #202124;
+    letter-spacing: 1px;
+}
+
+.date-time-widget p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #5f6368;
+}
+
+/* Weather Widget */
+
+.weather-widget {
+    width: 240px;
+    padding: 15px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.weather-widget h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #202124;
+}
+
+#weatherForm {
+    display: flex;
+    gap: 6px;
+}
+
+#weatherCity {
+    width: 100%;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    outline: none;
+    font-size: 12px;
+}
+
+#weatherCity:focus {
+    border-color: #4285f4;
+}
+
+#weatherForm button {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    background: #4285f4;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#weatherForm button:hover {
+    background: #3367d6;
+}
+
+#weatherResult {
+    margin-top: 13px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #3c4043;
+}
+
+#weatherStatus {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #70757a;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+    .top-widgets {
+        position: relative;
+        top: auto;
+        right: auto;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 20px 10px;
+    }
+
+    .date-time-widget {
+        text-align: center;
+    }
+
+    .weather-widget {
+        width: min(100%, 300px);
+    }
+}
+
+@media (max-width: 480px) {
+    .top-widgets {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .date-time-widget {
+        width: 100%;
+    }
+}
+#weatherResult {
+    white-space: pre-line;
+}
+
+/* ============================= */
+/* PERSONALIZED GREETING */
+/* ============================= */
+
+.greeting-widget {
+    width: fit-content;
+    max-width: 650px;
+    margin: 35px auto 25px;
+    padding: 18px 25px;
+    text-align: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.greeting-widget h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #202124;
+    margin-bottom: 10px;
+}
+
+.greeting-widget p {
+    font-size: 15px;
+    color: #5f6368;
+    line-height: 1.6;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+    .greeting-widget {
+        width: calc(100% - 30px);
+        margin: 25px auto 20px;
+        padding: 16px;
+    }
+
+    .greeting-widget h1 {
+        font-size: 23px;
+    }
+
+    .greeting-widget p {
+        font-size: 13px;
+    }
+}

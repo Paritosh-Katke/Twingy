@@ -587,3 +587,199 @@ function loadSavedWallpaper() {
 }
 
 loadSavedWallpaper();
+
+// =====================================
+// 1. LIVE CLOCK AND DATE
+// =====================================
+
+const liveTime = document.getElementById("liveTime");
+const liveDate = document.getElementById("liveDate");
+
+function updateClock() {
+    const now = new Date();
+
+    liveTime.textContent = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    });
+
+    liveDate.textContent = now.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+// =====================================
+// 2. WEATHER WIDGET
+// =====================================
+
+const weatherForm = document.getElementById("weatherForm");
+const weatherCity = document.getElementById("weatherCity");
+const weatherResult = document.getElementById("weatherResult");
+const weatherStatus = document.getElementById("weatherStatus");
+
+
+// Convert weather codes into descriptions and emojis
+
+function getWeatherDescription(code) {
+    const weatherConditions = {
+        0: ["☀️", "Clear sky"],
+        1: ["🌤️", "Mainly clear"],
+        2: ["⛅", "Partly cloudy"],
+        3: ["☁️", "Overcast"],
+        45: ["🌫️", "Fog"],
+        48: ["🌫️", "Depositing rime fog"],
+        51: ["🌦️", "Light drizzle"],
+        53: ["🌦️", "Moderate drizzle"],
+        55: ["🌧️", "Dense drizzle"],
+        61: ["🌧️", "Slight rain"],
+        63: ["🌧️", "Moderate rain"],
+        65: ["🌧️", "Heavy rain"],
+        71: ["🌨️", "Slight snowfall"],
+        73: ["🌨️", "Moderate snowfall"],
+        75: ["❄️", "Heavy snowfall"],
+        80: ["🌦️", "Rain showers"],
+        81: ["🌧️", "Moderate rain showers"],
+        82: ["⛈️", "Violent rain showers"],
+        95: ["⛈️", "Thunderstorm"],
+        96: ["⛈️", "Thunderstorm with hail"],
+        99: ["⛈️", "Heavy thunderstorm with hail"]
+    };
+
+    return weatherConditions[code] || ["🌡️", "Unknown conditions"];
+}
+
+
+// Search weather when the form is submitted
+
+weatherForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const city = weatherCity.value.trim();
+
+    if (!city) {
+        weatherStatus.textContent = "Please enter a city name.";
+        return;
+    }
+
+    weatherStatus.textContent = "Fetching weather...";
+    weatherResult.textContent = "";
+
+    try {
+        // STEP 1: Convert city name into coordinates
+
+        const geoURL =
+            `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5&language=en&format=json`;
+
+        const geoResponse = await fetch(geoURL);
+
+        if (!geoResponse.ok) {
+            throw new Error("Unable to search for this city.");
+        }
+
+        const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
+            throw new Error("City not found. Try another name.");
+        }
+
+        const location = geoData.results[0];
+
+        const latitude = location.latitude;
+        const longitude = location.longitude;
+
+        // STEP 2: Fetch current weather
+
+        const weatherURL =
+            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
+
+        const weatherResponse = await fetch(weatherURL);
+
+        if (!weatherResponse.ok) {
+            throw new Error("Unable to fetch weather data.");
+        }
+
+        const weatherData = await weatherResponse.json();
+
+        const current = weatherData.current;
+
+        // STEP 3: Display weather information
+
+        const [icon, description] =
+            getWeatherDescription(current.weather_code);
+
+        const locationName = [
+            location.name,
+            location.admin1,
+            location.country
+        ].filter(Boolean).join(", ");
+
+        weatherResult.textContent =
+            `${icon} ${description}\n` +
+            `🌡️ Temperature: ${current.temperature_2m}°C\n` +
+            `🤗 Feels like: ${current.apparent_temperature}°C\n` +
+            `💧 Humidity: ${current.relative_humidity_2m}%\n` +
+            `💨 Wind speed: ${current.wind_speed_10m} km/h\n` +
+            `📍 ${locationName}`;
+
+        weatherStatus.textContent = "Weather updated successfully!";
+
+    } catch (error) {
+        weatherResult.textContent = "";
+        weatherStatus.textContent = error.message;
+        console.error("Weather error:", error);
+    }
+});
+
+// =====================================
+// 17. PERSONALIZED GREETING
+// =====================================
+
+const greetingTitle = document.getElementById("greetingTitle");
+const greetingMessage = document.getElementById("greetingMessage");
+
+function updateGreeting() {
+
+    const currentHour = new Date().getHours();
+
+    if (currentHour >= 5 && currentHour < 12) {
+
+        greetingTitle.textContent = "Good morning, Pari!";
+        greetingMessage.textContent =
+            "Start your day with purpose. Make every moment count!";
+
+    } else if (currentHour >= 12 && currentHour < 17) {
+
+        greetingTitle.textContent = "Good afternoon, Pari!";
+        greetingMessage.textContent =
+            "Keep pushing forward. Your goals are closer than you think!";
+
+    } else if (currentHour >= 17 && currentHour < 21) {
+
+        greetingTitle.textContent = "Good evening, Pari!";
+        greetingMessage.textContent =
+            "Reflect, recharge and keep moving towards your dreams!";
+
+    } else {
+
+        greetingTitle.textContent = "Good night, Pari!";
+        greetingMessage.textContent =
+            "Rest well. Tomorrow is another opportunity to grow!";
+
+    }
+
+}
+
+// Display greeting immediately
+updateGreeting();
+// Check the time every 60 seconds
+setInterval(updateGreeting, 60000);
+
