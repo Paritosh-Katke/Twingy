@@ -783,3 +783,97 @@ updateGreeting();
 // Check the time every 60 seconds
 setInterval(updateGreeting, 60000);
 
+
+// =====================================
+// 18. QUICK ACCESS SHORTCUTS
+// =====================================
+
+// Default website shortcuts
+const defaultShortcuts = [
+    {
+        name: "YouTube",
+        url: "https://www.youtube.com",
+        icon: "https://www.google.com/s2/favicons?domain=youtube.com&sz=128"
+    },
+    {
+        name: "GitHub",
+        url: "https://github.com",
+        icon: "https://www.google.com/s2/favicons?domain=github.com&sz=128"
+    },
+    {
+        name: "ChatGPT",
+        url: "https://chatgpt.com",
+        icon: "https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128"
+    },
+    {
+        name: "Gemini",
+        url: "https://gemini.google.com",
+        icon: "https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128"
+    },
+    {
+        name: "Claude",
+        url: "https://claude.ai",
+        icon: "https://www.google.com/s2/favicons?domain=claude.ai&sz=128"
+    },
+    {
+        name: "Gmail",
+        url: "https://mail.google.com",
+        icon: "https://www.google.com/s2/favicons?domain=mail.google.com&sz=128"
+    },
+    {
+        name: "LeetCode",
+        url: "https://leetcode.com",
+        icon: "https://www.google.com/s2/favicons?domain=leetcode.com&sz=128"
+    },
+    {
+        name: "Classroom",
+        url: "https://classroom.google.com",
+        icon: "https://www.google.com/s2/favicons?domain=classroom.google.com&sz=128"
+    }
+];
+
+
+// Get the shortcuts container
+const shortcutsContainer = document.getElementById("shortcutsContainer");
+
+// Function to display shortcuts
+function displayShortcuts(shortcuts) {
+
+    // Clear existing shortcuts
+    shortcutsContainer.innerHTML = "";
+
+    // Loop through every shortcut
+    shortcuts.forEach(function(shortcut) {
+
+        // Create a shortcut card
+        const shortcutCard = document.createElement("a");
+
+        shortcutCard.classList.add("shortcut-card");
+        shortcutCard.href = shortcut.url;
+        shortcutCard.target = "_blank";
+        shortcutCard.rel = "noopener noreferrer";
+
+        // Create website icon
+        const shortcutIcon = document.createElement("img");
+
+        shortcutIcon.src = shortcut.icon;
+        shortcutIcon.alt = shortcut.name;
+
+        // Create website name
+        const shortcutName = document.createElement("span");
+
+        shortcutName.textContent = shortcut.name;
+
+        // Add icon and name to card
+        shortcutCard.appendChild(shortcutIcon);
+        shortcutCard.appendChild(shortcutName);
+
+        // Add card to container
+        shortcutsContainer.appendChild(shortcutCard);
+
+    });
+}
+
+// Display default shortcuts
+displayShortcuts(defaultShortcuts);
+
