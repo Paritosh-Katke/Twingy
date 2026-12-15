@@ -1,61 +1,58 @@
-# Google Homepage Clone 🌐
+# 🌐 Google Homepage Clone
 
-A responsive Google-inspired homepage built using **HTML, CSS, and JavaScript**. This project started as a simple homepage clone and is gradually evolving into a personalized productivity dashboard.
+A modern, personalized Google-inspired homepage built using **HTML, CSS, and JavaScript**. This project recreates the familiar Google search experience while adding productivity features, beautiful wallpapers, live information, and customizable shortcuts.
 
-## 🚀 Features Implemented
+## ✨ Features
 
-### 🔍 Search Functionality
-- Google-style search interface.
-- Search directly using Google.
-- Search suggestions powered by the Wikipedia OpenSearch API.
-- Clear search input button.
+### 🔍 Smart Search
+- Google-powered search functionality.
+- Search suggestions using Wikipedia OpenSearch API.
+- Clear search button.
+- Voice search using the Web Speech API.
 - "I'm Feeling Lucky" functionality.
 
-### 🎤 Voice Search
-- Voice-based search using the browser's Speech Recognition API.
-- Supports Indian English (`en-IN`).
+### 🎨 Personalization
+- Beautiful wallpaper gallery powered by Openverse API.
+- Multiple wallpaper categories.
+- Search for wallpapers.
+- Save selected wallpaper using Local Storage.
+- Personalized time-based greeting.
+- Motivational messages.
 
-### 🖼️ Custom Wallpapers
-- Browse wallpapers using the Openverse API.
-- Explore categories such as Nature, Mountains, Forest, Beach, and Space.
-- Apply wallpapers as the homepage background.
-- Save the selected wallpaper using Local Storage.
-- Display image creator and licence attribution.
-- Reset to the default background.
+### ⚡ Quick Access
+- Default website shortcuts.
+- Add custom website shortcuts.
+- Edit existing shortcuts.
+- Delete shortcuts with custom confirmation modal.
+- Automatic website favicon fetching.
+- Save shortcuts using Local Storage.
+- Custom animated modals.
 
-### 🕒 Date and Time
-- Live digital clock.
-- Automatically displays the current date.
-- Updates the clock every second.
+### 🕒 Live Information
+- Live digital clock with 24-hour format.
+- Current date display.
+- Weather information using Open-Meteo API.
 
-### 🌤️ Weather Widget
-- Search for weather by city name.
-- Displays current temperature, apparent temperature, humidity, wind speed, and weather conditions.
-- Uses the Open-Meteo Geocoding and Weather APIs.
-- No API key required.
-
-### 👋 Personalized Greeting
-- Personalized welcome message using the name **Pari**.
-- Automatically changes according to the time of day:
-  - Good morning
-  - Good afternoon
-  - Good evening
-  - Good night
-- Refreshes automatically every minute.
+### 💎 User Interface
+- Modern glassmorphism design.
+- Colourful pastel gradients.
+- Smooth hover effects and animations.
+- Responsive layout for different screen sizes.
+- Custom modal interfaces.
 
 ## 🛠️ Technologies Used
 
-- HTML5
-- CSS3
-- JavaScript (Vanilla JavaScript)
-- DOM Manipulation
-- Fetch API
-- Async/Await
-- Local Storage
-- Wikipedia OpenSearch API
-- Openverse API
-- Open-Meteo API
-- Font Awesome
+| Technology | Purpose |
+|---|---|
+| HTML5 | Page structure |
+| CSS3 | Styling, animations and responsive design |
+| JavaScript | Functionality and interactivity |
+| Local Storage | Saving user preferences |
+| Openverse API | Wallpaper images |
+| Wikipedia OpenSearch API | Search suggestions |
+| Open-Meteo API | Weather information |
+| Web Speech API | Voice search |
+| Google Favicon Service | Website icons |
 
 ## 📂 Project Structure
 
@@ -65,12 +62,13 @@ google-homepage-clone/
 ├── index.html
 ├── style.css
 ├── interactive.js
+│
 └── README.md
 ```
 
-## 💻 Run Locally
+## 🚀 Getting Started
 
-1. Clone this repository:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/Paritosh-Katke/google-homepage-clone.git
@@ -78,26 +76,33 @@ google-homepage-clone/
 
 2. Open the project folder in VS Code.
 
-3. Open `index.html` using Live Server or your browser.
+3. Open `index.html` using Live Server or your preferred local development server.
 
-4. Explore the homepage!
+4. Explore your personalized homepage!
 
-## 📈 Upcoming Features
+## 🌍 Live Demo
 
-The project is continuously evolving. Planned features include:
+[Visit Google Homepage Clone](https://paritosh-katke.github.io/google-homepage-clone/)
 
-- [ ] Quick Access Shortcuts
-- [ ] Daily Motivational Quote
-- [ ] To-do List
-- [ ] Productivity Tracker
-- [ ] Further UI and UX improvements
+## 📌 Future Improvements
 
-## 🎯 Project Goal
+- [ ] Toast notifications for user actions.
+- [ ] Drag-and-drop shortcut arrangement.
+- [ ] Keyboard shortcuts and improved accessibility.
+- [ ] More personalization options.
+- [ ] Additional productivity tools.
+- [ ] Improved mobile experience.
 
-The goal is to transform a basic Google homepage clone into a personalized, interactive, and productivity-focused dashboard while strengthening my understanding of frontend development and JavaScript.
+## 👨‍💻 Author
 
-More features and improvements coming soon!
+**Paritosh Katke**
+
+B.Tech Computer Science and Engineering student.
+
+Interested in software development, full-stack engineering, and AI.
 
 ---
 
-**Developed with ❤️ using HTML, CSS, and JavaScript.**
+⭐ If you like this project, consider giving the repository a star!
+
+*Built with curiosity, creativity, and lots of JavaScript.*
