@@ -1174,3 +1174,94 @@ function showToast(message, type = "success") {
     }, 3000);
 
 }
+
+// =====================================
+// DAILY MOTIVATIONAL QUOTE API
+// =====================================
+
+const dailyQuote = document.getElementById("dailyQuote");
+const quoteAuthor = document.getElementById("quoteAuthor");
+const newQuoteBtn = document.getElementById("newQuoteBtn");
+
+const QUOTE_API =
+    "https://quoteslate.vercel.app/api/quotes/random?tags=motivation";
+
+// Get today's date
+function getTodayDate() {
+    return new Date().toLocaleDateString("en-CA");
+}
+
+// Display quote
+function displayQuote(quote, author) {
+    dailyQuote.textContent = quote;
+    quoteAuthor.textContent = "— " + author;
+}
+
+// Fetch a new quote
+async function fetchMotivationalQuote() {
+
+    try {
+
+        dailyQuote.textContent = "Finding some inspiration...";
+        quoteAuthor.textContent = "";
+
+        const response = await fetch(QUOTE_API);
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch quote");
+        }
+
+        const data = await response.json();
+
+        const quoteData = {
+            quote: data.quote,
+            author: data.author,
+            date: getTodayDate()
+        };
+
+        // Save quote in localStorage
+        localStorage.setItem(
+            "dailyMotivationalQuote",
+            JSON.stringify(quoteData)
+        );
+
+        displayQuote(data.quote, data.author);
+
+    } catch (error) {
+
+        console.error("Quote API Error:", error);
+
+        dailyQuote.textContent =
+            "Keep going. Your hard work will pay off.";
+
+        quoteAuthor.textContent = "— Unknown";
+
+        showToast("Unable to load a new quote. Try again!", "error");
+    }
+}
+
+// Load saved quote or fetch a new one
+function loadDailyQuote() {
+
+    const savedQuote = localStorage.getItem(
+        "dailyMotivationalQuote"
+    );
+
+    if (savedQuote) {
+
+        const quoteData = JSON.parse(savedQuote);
+
+        if (quoteData.date === getTodayDate()) {
+            displayQuote(quoteData.quote, quoteData.author);
+            return;
+        }
+    }
+
+    fetchMotivationalQuote();
+}
+
+// Load quote when webpage opens
+loadDailyQuote();
+
+// Fetch another quote when button is clicked
+newQuoteBtn.addEventListener("click", fetchMotivationalQuote);
